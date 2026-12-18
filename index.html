@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keelanv4</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #10131d;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 40px 20px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 42px;
+  margin-bottom: 5px;
+}
+
+p { color: #9ba5bb; }
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin: 25px 0;
+  border: 1px solid #343b50;
+  border-radius: 12px;
+  background: #202638;
+  color: white;
+  font-size: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.app {
+  padding: 30px 15px;
+  background: #202638;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 18px;
+  transition: .2s;
+}
+
+.app:hover {
+  background: #303d58;
+  transform: translateY(-4px);
+}
+
+.app .icon {
+  font-size: 42px;
+}
+
+.app h3 { margin-bottom: 0; }
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #78849d;
+}
+
+@media(min-width:600px) {
+  .grid { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+
+<body>
+<main>
+  <h1>Keelanv4</h1>
+  <p>Your personal app launcher</p>
+
+  <input
+    id="search"
+    placeholder="Search apps..."
+    oninput="filterApps()"
+  >
+
+  <h2>My Apps</h2>
+
+  <div class="grid" id="apps">
+
+    <a class="app" href="https://www.tiktok.com/">
+      <div class="icon">🎵</div>
+      <h3>TikTok</h3>
+    </a>
+
+    <a class="app" href="https://www.youtube.com/">
+      <div class="icon">▶️</div>
+      <h3>YouTube</h3>
+    </a>
+
+    <a class="app" href="https://open.spotify.com/">
+      <div class="icon">🎧</div>
+      <h3>Spotify</h3>
+    </a>
+
+    <a class="app" href="https://www.google.com/">
+      <div class="icon">🔎</div>
+      <h3>Google</h3>
+    </a>
+
+  </div>
+
+  <footer>Keelanv4 © 2026</footer>
+</main>
+
+<script>
+function filterApps() {
+  const query = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".app").forEach(app => {
+    app.style.display =
+      app.innerText.toLowerCase().includes(query)
+      ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>
